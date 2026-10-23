@@ -44,8 +44,10 @@ public class SkyspaceGenerator : MonoBehaviour
     [Tooltip("Radius of the shallow central pool. 0 = no pool.")]
     [Min(0f)] public float poolRadius = 1.5f;
     [Min(0f)] public float poolDepth = 0.05f;
-    [Tooltip("Adds a MeshCollider to the floor (needed later for landing/impact sounds).")]
+    [Tooltip("Adds MeshColliders to the floor and pool (needed later for landing/impact sounds).")]
     public bool floorCollider = true;
+    [Tooltip("Adds a MeshCollider to the wall so the player can't walk out of the room.")]
+    public bool wallCollider = true;
 
     [Header("Materials")]
     public Material domeMaterial;
@@ -86,24 +88,30 @@ public class SkyspaceGenerator : MonoBehaviour
     public void Rebuild()
     {
         BuildPart("Dome", domeMaterial, DomeProfile(), true);
-        BuildPart("Wall", wallMaterial, WallProfile(), wallHeight > 0f);
+        var wall = BuildPart("Wall", wallMaterial, WallProfile(), wallHeight > 0f);
         BuildPart("Cove", coveMaterial, CoveProfile(), buildCove && wallHeight > 0f);
         var floor = BuildPart("Floor", floorMaterial, FloorProfile(), true);
-        BuildPart("Pool", poolMaterial, PoolProfile(), poolRadius > 0f && poolDepth > 0f);
+        var pool = BuildPart("Pool", poolMaterial, PoolProfile(), poolRadius > 0f && poolDepth > 0f);
 
-        if (floor != null)
+        // The floor mesh has a hole where the pool is, so the pool needs its own collider.
+        SetCollider(floor, floorCollider);
+        SetCollider(pool, floorCollider);
+        SetCollider(wall, wallCollider);
+    }
+
+    void SetCollider(MeshFilter part, bool wanted)
+    {
+        if (part == null) return;
+        var col = part.GetComponent<MeshCollider>();
+        if (wanted)
         {
-            var col = floor.GetComponent<MeshCollider>();
-            if (floorCollider)
-            {
-                if (col == null) col = floor.gameObject.AddComponent<MeshCollider>();
-                col.sharedMesh = null; // force refresh after the mesh changed
-                col.sharedMesh = floor.sharedMesh;
-            }
-            else if (col != null)
-            {
-                if (Application.isPlaying) Destroy(col); else DestroyImmediate(col);
-            }
+            if (col == null) col = part.gameObject.AddComponent<MeshCollider>();
+            col.sharedMesh = null; // force refresh after the mesh changed
+            col.sharedMesh = part.sharedMesh;
+        }
+        else if (col != null)
+        {
+            if (Application.isPlaying) Destroy(col); else DestroyImmediate(col);
         }
     }
 

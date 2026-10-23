@@ -490,7 +490,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &526602133
 Transform:
   m_ObjectHideFlags: 0
@@ -805,7 +805,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 83b89d893ae8e4dad97a249c0a9b2400, type: 2}
+  - {fileID: 2100000, guid: 18cb6cc5b654c45628b0a4246d546ba9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -848,13 +848,14 @@ GameObject:
   - component: {fileID: 906840513}
   - component: {fileID: 906840515}
   - component: {fileID: 906840514}
+  - component: {fileID: 906840516}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &906840513
 Transform:
   m_ObjectHideFlags: 0
@@ -927,6 +928,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 906840512}
   m_Mesh: {fileID: 0}
+--- !u!64 &906840516
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 906840512}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!4 &994874714 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6337491969686670064, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
@@ -986,7 +1009,7 @@ MonoBehaviour:
   oculusRadius: 2.5
   radialSegments: 128
   domeRings: 64
-  wallHeight: 3
+  wallHeight: 0
   wallRings: 5
   buildCove: 1
   coveHeight: 0.08
@@ -995,7 +1018,8 @@ MonoBehaviour:
   poolRadius: 1.5
   poolDepth: 0.05
   floorCollider: 1
-  domeMaterial: {fileID: 2100000, guid: 83b89d893ae8e4dad97a249c0a9b2400, type: 2}
+  wallCollider: 1
+  domeMaterial: {fileID: 2100000, guid: 18cb6cc5b654c45628b0a4246d546ba9, type: 2}
   wallMaterial: {fileID: 2100000, guid: 83b89d893ae8e4dad97a249c0a9b2400, type: 2}
   coveMaterial: {fileID: 2100000, guid: 83b89d893ae8e4dad97a249c0a9b2400, type: 2}
   floorMaterial: {fileID: 2100000, guid: 6d08bd25dad2a48a2a86cda46439a491, type: 2}
@@ -1237,6 +1261,7 @@ GameObject:
   - component: {fileID: 2092952739}
   - component: {fileID: 2092952741}
   - component: {fileID: 2092952740}
+  - component: {fileID: 2092952742}
   m_Layer: 0
   m_Name: Pool
   m_TagString: Untagged
@@ -1315,6 +1340,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2092952738}
+  m_Mesh: {fileID: 0}
+--- !u!64 &2092952742
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092952738}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: 0}
 --- !u!1001 &2651237493757227243
 PrefabInstance:

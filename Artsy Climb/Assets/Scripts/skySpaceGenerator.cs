@@ -48,6 +48,8 @@ public class SkyspaceGenerator : MonoBehaviour
     public bool floorCollider = true;
     [Tooltip("Adds a MeshCollider to the wall so the player can't walk out of the room.")]
     public bool wallCollider = true;
+    [Tooltip("Adds a MeshCollider to the dome, so the player can't leave when the wall height is 0.")]
+    public bool domeCollider = true;
 
     [Header("Materials")]
     public Material domeMaterial;
@@ -87,7 +89,7 @@ public class SkyspaceGenerator : MonoBehaviour
     [ContextMenu("Rebuild")]
     public void Rebuild()
     {
-        BuildPart("Dome", domeMaterial, DomeProfile(), true);
+        var dome = BuildPart("Dome", domeMaterial, DomeProfile(), true);
         var wall = BuildPart("Wall", wallMaterial, WallProfile(), wallHeight > 0f);
         BuildPart("Cove", coveMaterial, CoveProfile(), buildCove && wallHeight > 0f);
         var floor = BuildPart("Floor", floorMaterial, FloorProfile(), true);
@@ -97,6 +99,7 @@ public class SkyspaceGenerator : MonoBehaviour
         SetCollider(floor, floorCollider);
         SetCollider(pool, floorCollider);
         SetCollider(wall, wallCollider);
+        SetCollider(dome, domeCollider);
     }
 
     void SetCollider(MeshFilter part, bool wanted)

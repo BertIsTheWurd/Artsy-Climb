@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(CharacterController))]
 public class DebugMovement : MonoBehaviour
 {
     public float moveSpeed = 4f;
@@ -11,6 +12,13 @@ public class DebugMovement : MonoBehaviour
     public Transform cameraTransform;
 
     float pitch;
+    float verticalVelocity;
+    CharacterController controller;
+
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+    }
 
     void Update()
     {
@@ -52,6 +60,14 @@ public class DebugMovement : MonoBehaviour
 
         Vector3 move = transform.TransformDirection(input.normalized);
         move.y = 0f;
-        transform.position += move * moveSpeed * Time.deltaTime;
+        move *= moveSpeed;
+
+        // Simple gravity, so you step down into the pool and stay on the floor
+        if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        verticalVelocity += Physics.gravity.y * Time.deltaTime;
+        move.y = verticalVelocity;
+
+        // Move through physics so colliders block us
+        controller.Move(move * Time.deltaTime);
     }
 }

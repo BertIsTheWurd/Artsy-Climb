@@ -66,7 +66,7 @@ Shader "Skyspace/Dome"
             half4 col = lerp(rimColor, _FieldColor, t);
                 
                 //Oculus color
-            half4 oculusColor = lerp(_GlowColorHalo, _FieldColor, _oculusAmount);
+            half4 oculusColor = lerp(_FieldColor, _GlowColorHalo, _oculusAmount);
             float distToOculus = 1 - i.uv.y;    
             float halo = exp(-distToOculus * _OculusSharpness);
             col = lerp(col, oculusColor, halo);

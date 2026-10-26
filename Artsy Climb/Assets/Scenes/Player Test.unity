@@ -1101,6 +1101,12 @@ MonoBehaviour:
     haloColor: {r: 0.6666667, g: 0.32941177, b: 0.9607843, a: 0}
     rimAmount: 1
     haloAmount: 1
+  - name: Orange / Red
+    fieldColor: {r: 0.8862745, g: 0.5803922, b: 0.2627451, a: 0}
+    rimColor: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 0}
+    haloColor: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 0}
+    rimAmount: 1
+    haloAmount: 1
   holdDuration: 5
   transitionDuration: 5
 --- !u!1 &1347361444

@@ -31,8 +31,8 @@ Material:
     - _RimSpillSharpness: 2
     - _oculusAmount: 0.6
     m_Colors:
-    - _FieldColor: {r: 0.2901961, g: 0.6509804, b: 0.6392157, a: 1}
-    - _GlowColorHalo: {r: 0.6666667, g: 0.32941177, b: 0.9607843, a: 1}
-    - _GlowColorRim: {r: 0.6666667, g: 0.32941177, b: 0.9607843, a: 1}
+    - _FieldColor: {r: 0.8862745, g: 0.5803922, b: 0.2627451, a: 1}
+    - _GlowColorHalo: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 1}
+    - _GlowColorRim: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

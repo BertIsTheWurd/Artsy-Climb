@@ -209,7 +209,9 @@ public class SkyspaceGenerator : MonoBehaviour
         mr.receiveShadows = false;
         mr.lightProbeUsage = LightProbeUsage.Off;
         mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
-        if (mat != null) mr.sharedMaterial = mat;
+        // Only assign materials in the editor. In Play mode other scripts (like the
+        // colour changer) may have swapped in their own material copy; don't undo that.
+        if (mat != null && !Application.isPlaying) mr.sharedMaterial = mat;
 
         // Meshes are regenerated on enable, so don't serialise them into the scene.
         if (mf.sharedMesh == null)

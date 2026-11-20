@@ -1,5 +1,34 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8635318573765468561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a1f07dc5afe854f9f12a4194aca3fb, type: 3}
+  m_Name: iPhone
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
+  features:
+  - {fileID: 2667347311267521785}
+  customLoaderName: 
+  m_renderMode: 1
+  m_latencyOptimization: 0
+  m_autoColorSubmissionMode: 1
+  m_colorSubmissionModes:
+    m_List: 00000000i
+  m_depthSubmissionMode: 0
+  m_spacewarpMotionVectorTextureFormat: 0
+  m_optimizeBufferDiscards: 0
+  m_symmetricProjection: 0
+  m_optimizeMultiviewRenderRegions: 0
+  m_multiviewRenderRegionsOptimizationMode: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
+  m_foveatedRenderingApi: 1
+  m_useOpenXRPredictedTime: 1
 --- !u!114 &-8618111847516580413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,27 +246,27 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: -8618111847516580413}
-  - {fileID: -937923122172248389}
-  - {fileID: 520874814079241676}
-  - {fileID: 8893213733018687449}
-  - {fileID: -5418208212314522713}
-  - {fileID: 1547073767512011191}
   - {fileID: 7847514647470586530}
-  - {fileID: -3212456607809421840}
-  - {fileID: 4664018246768080140}
-  - {fileID: 346016811707434515}
-  - {fileID: 220228993513328349}
-  - {fileID: 8084069141311422267}
-  - {fileID: 1012054608859562494}
-  - {fileID: -4829323399368597728}
+  - {fileID: 520874814079241676}
+  - {fileID: 1547073767512011191}
   - {fileID: -1207215393416479731}
-  - {fileID: -7238985892083330005}
-  - {fileID: -1819494731212918049}
-  - {fileID: 8377650200112071418}
-  - {fileID: -703658270559361919}
   - {fileID: -6158515049737787402}
+  - {fileID: -5418208212314522713}
+  - {fileID: 4664018246768080140}
+  - {fileID: -703658270559361919}
+  - {fileID: 346016811707434515}
+  - {fileID: -3212456607809421840}
+  - {fileID: 8377650200112071418}
+  - {fileID: 1012054608859562494}
+  - {fileID: 8084069141311422267}
   - {fileID: 5529771118386162077}
+  - {fileID: -7238985892083330005}
+  - {fileID: -937923122172248389}
+  - {fileID: 220228993513328349}
+  - {fileID: -4829323399368597728}
+  - {fileID: -8618111847516580413}
+  - {fileID: 8893213733018687449}
+  - {fileID: -1819494731212918049}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -619,11 +648,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0ebc320a151d3408ea1e9fce54d40e, type: 3}
   m_Name: OpenXR Package Settings
   m_EditorClassIdentifier: Unity.XR.OpenXR.Editor::UnityEditor.XR.OpenXR.OpenXRPackageSettings
-  Keys: 01000000070000000d000000i
+  Keys: 01000000070000000d00000004000000i
   Values:
   - {fileID: -6924838437242728929}
   - {fileID: 6196887068543437089}
   - {fileID: 5733651279509427329}
+  - {fileID: -8635318573765468561}
 --- !u!114 &126326350332798501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -782,6 +812,28 @@ MonoBehaviour:
   customRuntimeLoaderName: 
   m_MessageSeverity: 4369
   m_MessageType: 15
+--- !u!114 &2667347311267521785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b213d3e3c7f3109449eb46a4c8ee42f0, type: 3}
+  m_Name: XrPerformanceSettingsFeature iPhone
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Extensions.PerformanceSettings.XrPerformanceSettingsFeature
+  m_enabled: 0
+  nameUi: XR Performance Settings
+  version: 1.0.0
+  featureIdInternal: com.unity.openxr.feature.extension.performance_settings
+  openxrExtensionStrings: XR_EXT_performance_settings
+  company: Unity
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &4047198107245570641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,7 +983,7 @@ MonoBehaviour:
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 1
 --- !u!114 &6062399894461613043
@@ -1017,6 +1069,7 @@ MonoBehaviour:
   - {fileID: -7373065153259084034}
   - {fileID: -3706055342244454308}
   - {fileID: 7739708145395840431}
+  - {fileID: 8809574017619925000}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -1167,6 +1220,28 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   ignoreValidationErrors: 0
+--- !u!114 &8809574017619925000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 369c18de2bb8eba458fea38b9c7dc289, type: 3}
+  m_Name: FMODHapticsFeature Android
+  m_EditorClassIdentifier: FMODUnityHaptics::FMODUnityHaptics.FMODHapticsFeature
+  m_enabled: 0
+  nameUi: 'FMOD: Haptics'
+  version: 1.0.0
+  featureIdInternal: com.fmod.feature.haptic
+  openxrExtensionStrings: XR_FB_haptic_pcm
+  company: FMOD
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &8893213733018687449
 MonoBehaviour:
   m_ObjectHideFlags: 0

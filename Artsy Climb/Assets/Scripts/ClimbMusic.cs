@@ -39,6 +39,16 @@ public class ClimbMusic : MonoBehaviour
     [Tooltip("Seconds of silence after landing before the ambiance fades back in.")]
     [SerializeField] float silenceAfterLanding = 2f;
 
+    [Header("Falling")]
+    [Tooltip("The XR Origin / rig root (at the player's feet, NOT the camera). Used to measure how far through the fall the player is. Leave empty to use a simulated fall (for keyboard testing).")]
+    [SerializeField] Transform player;
+    [Tooltip("World Y of the floor the player lands on.")]
+    [SerializeField] float groundHeight = 0f;
+    [Tooltip("Only used when no player is assigned: how long the simulated fall takes.")]
+    [SerializeField] float testFallDuration = 1.5f;
+    [Tooltip("Maps fall progress (x: 0 = let go, 1 = hitting the floor) to the FMOD 'Falling' value (y). Progress already accelerates like real gravity; bend the curve to push the peak later or earlier.")]
+    [SerializeField] AnimationCurve fallCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+
     [Header("Debug")]
     [SerializeField] bool logStateChanges = true;
 
@@ -49,6 +59,8 @@ public class ClimbMusic : MonoBehaviour
 
     EventInstance music;
     Coroutine restartRoutine;
+    float fallStartHeight;
+    float fallTimer;
 
     void Awake()
     {
@@ -102,8 +114,10 @@ public class ClimbMusic : MonoBehaviour
     public void StartFalling()
     {
         if (CurrentState != State.Climbing) return;
-        Set(P_FALLING, 1f);            // seek speed ramps pitch/volume up over the fall
-        SetState(State.Falling);
+        fallStartHeight = player != null ? player.position.y : 0f;
+        fallTimer = 0f;
+        music.setParameterByName(P_FALLING, 0f, true);
+        SetState(State.Falling);       // Update() now drives 'Falling' every frame until Land()
     }
 
     public void Land(float impactSpeed = 0f)
@@ -135,6 +149,31 @@ public class ClimbMusic : MonoBehaviour
     }
 
     // ---------- Internals ----------
+
+    void Update()
+    {
+        if (CurrentState != State.Falling) return;
+
+        float progress;
+        float fallHeight = fallStartHeight - groundHeight;
+
+        if (player != null && fallHeight > 0.05f)
+        {
+            // Fraction of the drop covered. Distance grows with time squared under gravity,
+            // so this naturally starts slow and rushes toward 1 right at impact.
+            progress = 1f - (player.position.y - groundHeight) / fallHeight;
+        }
+        else
+        {
+            // Simulated fall for testing: time squared mimics gravity.
+            fallTimer += Time.deltaTime;
+            float t = fallTimer / Mathf.Max(0.01f, testFallDuration);
+            progress = t * t;
+        }
+
+        float value = fallCurve.Evaluate(Mathf.Clamp01(progress));
+        music.setParameterByName(P_FALLING, value, true); // code does the ramp, so skip any seek
+    }
 
     IEnumerator RestartAfterSilence()
     {

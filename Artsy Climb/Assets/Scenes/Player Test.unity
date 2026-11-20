@@ -998,6 +998,83 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1 &932834067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 932834069}
+  - component: {fileID: 932834068}
+  - component: {fileID: 932834070}
+  m_Layer: 0
+  m_Name: Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &932834068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932834067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dfc439c31f4b485ebf20925573947b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClimbMusic
+  musicEvent:
+    Guid:
+      Data1: -816443951
+      Data2: 1197902030
+      Data3: -934128964
+      Data4: -1293485159
+    Path: event:/Music
+  impactEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  impactSpeedParameter: ImpactSpeed
+  silenceAfterLanding: 2
+  logStateChanges: 1
+--- !u!4 &932834069
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932834067}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.60669, y: 7.22976, z: -1.14682}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &932834070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932834067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdb199f1aa7d949b98b9fb8ab2a4b796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClimbMusicDebug
+  music: {fileID: 0}
+  climbSpeed: 0.15
+  fakeImpactSpeed: 6
 --- !u!4 &994874714 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6337491969686670064, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
@@ -1093,20 +1170,26 @@ MonoBehaviour:
     fieldColor: {r: 0.5372549, g: 0.29803923, b: 0.62352943, a: 0}
     rimColor: {r: 0.9607843, g: 0.32941177, b: 0.7372549, a: 0}
     haloColor: {r: 0.9607843, g: 0.32941177, b: 0.7372549, a: 0}
-    rimAmount: 1
-    haloAmount: 1
+    rimAmount: 0.7
+    haloAmount: 0.7
   - name: Turqouise / Purple
     fieldColor: {r: 0.2901961, g: 0.6509804, b: 0.6392157, a: 0}
     rimColor: {r: 0.6666667, g: 0.32941177, b: 0.9607843, a: 0}
     haloColor: {r: 0.6666667, g: 0.32941177, b: 0.9607843, a: 0}
-    rimAmount: 1
-    haloAmount: 1
+    rimAmount: 0.7
+    haloAmount: 0.7
   - name: Orange / Red
     fieldColor: {r: 0.8862745, g: 0.5803922, b: 0.2627451, a: 0}
     rimColor: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 0}
     haloColor: {r: 0.8666667, g: 0.13333334, b: 0.17254902, a: 0}
-    rimAmount: 1
-    haloAmount: 1
+    rimAmount: 0.7
+    haloAmount: 0.7
+  - name: Black / Red
+    fieldColor: {r: 0, g: 0, b: 0, a: 0}
+    rimColor: {r: 0.5568628, g: 0.1764706, b: 0.2, a: 0}
+    haloColor: {r: 0.5568628, g: 0.1764706, b: 0.2, a: 0}
+    rimAmount: 0.3
+    haloAmount: 0.5
   holdDuration: 5
   transitionDuration: 5
 --- !u!1 &1347361444
@@ -1609,3 +1692,4 @@ SceneRoots:
   - {fileID: 201054751}
   - {fileID: 7045528538199769360}
   - {fileID: 1165932313}
+  - {fileID: 932834069}

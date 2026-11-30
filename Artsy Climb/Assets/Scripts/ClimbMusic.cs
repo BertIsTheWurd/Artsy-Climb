@@ -27,6 +27,8 @@ public class ClimbMusic : MonoBehaviour
     public enum State { Idle, Climbing, Falling, Landed, Summit }
     public State CurrentState { get; private set; } = State.Idle;
     public float Progress { get; private set; }
+    /// <summary>0 = just let go, 1 = hitting the floor. Starts slow and accelerates like gravity. Only updated while Falling.</summary>
+    public float FallProgress { get; private set; }
 
     [Header("FMOD events")]
     [SerializeField] EventReference musicEvent;
@@ -116,6 +118,7 @@ public class ClimbMusic : MonoBehaviour
         if (CurrentState != State.Climbing) return;
         fallStartHeight = player != null ? player.position.y : 0f;
         fallTimer = 0f;
+        FallProgress = 0f;
         music.setParameterByName(P_FALLING, 0f, true);
         SetState(State.Falling);       // Update() now drives 'Falling' every frame until Land()
     }
@@ -171,7 +174,8 @@ public class ClimbMusic : MonoBehaviour
             progress = t * t;
         }
 
-        float value = fallCurve.Evaluate(Mathf.Clamp01(progress));
+        FallProgress = Mathf.Clamp01(progress);
+        float value = fallCurve.Evaluate(FallProgress);
         music.setParameterByName(P_FALLING, value, true); // code does the ramp, so skip any seek
     }
 

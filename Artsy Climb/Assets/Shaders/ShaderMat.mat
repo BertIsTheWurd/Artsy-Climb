@@ -26,14 +26,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _OculusSharpness: 8
-    - _RimAmount: 0.3
+    - _RimAmount: 0.7
     - _RimFalloff: 0.14
     - _RimSharpness: 5
-    - _oculusAmount: 0.5
+    - _oculusAmount: 0.7
     m_Colors:
-    - _FieldColor: {r: 0, g: 0, b: 0, a: 1}
+    - _FieldColor: {r: 0.5372549, g: 0.29803923, b: 0.62352943, a: 1}
     - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GlowColorHalo: {r: 0.5566038, g: 0.17590779, b: 0.19626592, a: 1}
-    - _GlowColorRim: {r: 0.5568628, g: 0.1764706, b: 0.2, a: 1}
+    - _GlowColorHalo: {r: 0.9607843, g: 0.32941177, b: 0.7372549, a: 1}
+    - _GlowColorRim: {r: 0.9607843, g: 0.32941177, b: 0.7372549, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

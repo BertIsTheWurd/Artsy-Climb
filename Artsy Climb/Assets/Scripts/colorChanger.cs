@@ -1,9 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Slowly cycles the dome through a list of color states:
 /// hold on a state, drift to the next and wrap around.
+///
+/// Falling and landing are layered on top of that cycle:
+///   1. Falling:  whatever is showing darkens towards black, in step with the fall.
+///   2. Landed:   the dome switches to the "landed" state and stays there...
+///   3. Climbing: ...until the player grabs on again, then fades back to the cycle.
+/// The cycle keeps running underneath the whole time, so it fades back in
+/// wherever it happens to be.
 /// </summary>
 public class ColorChanger : MonoBehaviour
 {
@@ -37,6 +45,23 @@ public class ColorChanger : MonoBehaviour
     [Tooltip("Seconds to drift from one state to the next.")]
     [Min(0.01f)] public float transitionDuration = 20f;
 
+    [Header("Falling (darken towards black)")]
+    [Tooltip("How dark the dome gets right at impact. 1 = fully black.")]
+    [Range(0f, 1f)] public float maxDarkness = 1f;
+
+    [Tooltip("Maps fall progress (x: 0 = let go, 1 = hitting the floor) to darkness (y, scaled by Max Darkness). Fall progress already accelerates like gravity.")]
+    public AnimationCurve darkenCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+
+    [Header("Landed")]
+    [Tooltip("Shown from the moment the player lands until they start climbing again. Not part of the cycle above.")]
+    [FormerlySerializedAs("fallState")] public ColorState landedState;
+
+    [Tooltip("Seconds to fade INTO the landed state on impact. 0 = hard cut, matching the music's hard stop.")]
+    [FormerlySerializedAs("fallFadeIn")] [Min(0f)] public float landedFadeIn = 0f;
+
+    [Tooltip("Seconds to fade OUT of the landed state once the player climbs again.")]
+    [FormerlySerializedAs("fallFadeOut")] [Min(0f)] public float landedFadeOut = 4f;
+
     // ---------- Runtime state ----------
 
     Material material;      // our own copy of the dome material
@@ -45,6 +70,10 @@ public class ColorChanger : MonoBehaviour
     int nextIndex;          // the state we're drifting towards
     Phase phase;
     float timer;            // seconds spent in the current phase
+
+    float darkness;         // 0 = normal, 1 = black (driven by the fall)
+    bool landed;            // true from landing until climbing starts again
+    float landedBlend;      // 0 = cycle (plus darkness), 1 = fully the landed state
 
     // ---------- Shader property IDs ----------
     // Looking a property up by string every frame is slow-ish; Unity lets you
@@ -60,7 +89,6 @@ public class ColorChanger : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("Stat ran");
         material = domeRenderer.material;
         floorMaterial = floorRenderer.material;
         currentIndex = 0;
@@ -72,6 +100,29 @@ public class ColorChanger : MonoBehaviour
 
     void Update()
     {
+        ColorState shown = UpdateCycle();
+        UpdateFallAndLanding();
+
+        // Layer 1: darken the cycle towards black while falling.
+        if (darkness > 0f) shown = Darken(shown, darkness);
+
+        // Layer 2: the landed state on top of everything.
+        float target = landed ? 1f : 0f;
+        float duration = landed ? landedFadeIn : landedFadeOut;
+        landedBlend = duration <= 0f ? target
+                    : Mathf.MoveTowards(landedBlend, target, Time.deltaTime / duration);
+
+        float w = Mathf.SmoothStep(0f, 1f, landedBlend);
+        if (w > 0f) shown = BlendStates(shown, landedState, w);
+
+        ApplyState(shown);
+    }
+
+    // ---------- Helpers ----------
+
+    /// <summary>Advance the normal hold/drift cycle and return where it is right now.</summary>
+    ColorState UpdateCycle()
+    {
         timer += Time.deltaTime;
 
         if (phase == Phase.Holding)
@@ -81,39 +132,77 @@ public class ColorChanger : MonoBehaviour
                 phase = Phase.Transitioning;
                 timer = 0f;
             }
+            return states[currentIndex];
         }
-        else // Transitioning
-        {
-            float t = timer / transitionDuration;
-            t = Mathf.Clamp01(t);
-            t = Mathf.SmoothStep(0f, 1f, t);
-            ApplyState(BlendStates(states[currentIndex], states[nextIndex], t));
 
-            if (t >= 1f)
-            {
-                currentIndex = nextIndex;
-                nextIndex = (nextIndex + 1) % states.Count;
-                phase = Phase.Holding;
-                timer = 0f;
-            }
+        // Transitioning
+        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(timer / transitionDuration));
+        ColorState blended = BlendStates(states[currentIndex], states[nextIndex], t);
+
+        if (t >= 1f)
+        {
+            currentIndex = nextIndex;
+            nextIndex = (nextIndex + 1) % states.Count;
+            phase = Phase.Holding;
+            timer = 0f;
+        }
+        return blended;
+    }
+
+    /// <summary>
+    /// Falling:  darkness follows the fall progress.
+    /// Landed:   switch to the landed state. Darkness is frozen (not reset) so a
+    ///           non-zero landedFadeIn fades from the dark colour, not a bright flash.
+    /// Climbing: leave the landed state and clear the darkness.
+    /// Idle/Summit leave everything as it is, so the landed state survives the
+    /// music restarting and only goes away when the player grabs on again.
+    /// </summary>
+    void UpdateFallAndLanding()
+    {
+        var music = ClimbMusic.Instance;
+        if (music == null) return;
+
+        switch (music.CurrentState)
+        {
+            case ClimbMusic.State.Falling:
+                darkness = maxDarkness * Mathf.Clamp01(darkenCurve.Evaluate(music.FallProgress));
+                break;
+            case ClimbMusic.State.Landed:
+                landed = true;
+                break;
+            case ClimbMusic.State.Climbing:
+                landed = false;
+                darkness = 0f;
+                break;
         }
     }
 
-    // ---------- Helpers ----------
+    /// <summary>Pull every colour in a state towards black by amount (0..1).</summary>
+    static ColorState Darken(ColorState s, float amount)
+    {
+        float k = 1f - amount;
+        s.fieldColor = Scale(s.fieldColor, k);
+        s.rimColor   = Scale(s.rimColor, k);
+        s.haloColor  = Scale(s.haloColor, k);
+        return s;
+    }
+
+    static Color Scale(Color c, float k) => new Color(c.r * k, c.g * k, c.b * k, c.a);
 
     /// <summary>Send every value in a state to the material.</summary>
     void ApplyState(ColorState state)
     {
-        material.SetColor(FieldColorID, state.fieldColor);
-        material.SetColor(RimColorID, state.rimColor);
-        material.SetColor(HaloColorID, state.haloColor);
-        material.SetFloat(HaloAmountID, state.haloAmount);
-        material.SetFloat(RimAmountID, state.rimAmount);
-        floorMaterial.SetColor(FieldColorID, state.fieldColor);
-        floorMaterial.SetColor(RimColorID, state.rimColor);
-        floorMaterial.SetColor(HaloColorID, state.haloColor);
-        floorMaterial.SetFloat(HaloAmountID, state.haloAmount);
-        floorMaterial.SetFloat(RimAmountID, state.rimAmount);
+        SetMaterial(material, state);
+        SetMaterial(floorMaterial, state);
+    }
+
+    static void SetMaterial(Material m, ColorState state)
+    {
+        m.SetColor(FieldColorID, state.fieldColor);
+        m.SetColor(RimColorID, state.rimColor);
+        m.SetColor(HaloColorID, state.haloColor);
+        m.SetFloat(HaloAmountID, state.haloAmount);
+        m.SetFloat(RimAmountID, state.rimAmount);
     }
 
     /// <summary>Return a new state that is t of the way from a to b (t = 0..1).</summary>

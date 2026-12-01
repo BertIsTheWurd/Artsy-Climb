@@ -30,6 +30,8 @@ public class ColorChanger : MonoBehaviour
 
     enum Phase { Holding, Transitioning }
 
+    public enum BreathingSource { BreathLevel, BreathRate }
+
     // ---------- Inspector ----------
 
     [Tooltip("The renderer on the Dome child object created by the SkyspaceGenerator.")]
@@ -62,6 +64,16 @@ public class ColorChanger : MonoBehaviour
     [Tooltip("Seconds to fade OUT of the landed state once the player climbs again.")]
     [FormerlySerializedAs("fallFadeOut")] [Min(0f)] public float landedFadeOut = 4f;
 
+    [Header("Breathing (PLUX PZT)")]
+    [Tooltip("Scale rimAmount and haloAmount with the player's breathing rate (PluxPztReader.SmoothedRateValue).")]
+    public bool useBreathing = true;
+
+    [Tooltip("BreathLevel: follows every inhale/exhale in real time. BreathRate: follows the breathing tempo and glides slowly.")]
+    public BreathingSource breathingSource = BreathingSource.BreathLevel;
+
+    [Tooltip("Seconds to fade the breathing effect in or out when the sensor starts or stops giving a breathing rate.")]
+    [Min(0f)] public float breathingFade = 3f;
+
     // ---------- Runtime state ----------
 
     Material material;      // our own copy of the dome material
@@ -74,6 +86,8 @@ public class ColorChanger : MonoBehaviour
     float darkness;         // 0 = normal, 1 = black (driven by the fall)
     bool landed;            // true from landing until climbing starts again
     float landedBlend;      // 0 = cycle (plus darkness), 1 = fully the landed state
+    float breathingBlend;   // 0 = ignore breathing, 1 = fully applied
+
 
     // ---------- Shader property IDs ----------
     // Looking a property up by string every frame is slow-ish; Unity lets you
@@ -101,6 +115,7 @@ public class ColorChanger : MonoBehaviour
     void Update()
     {
         ColorState shown = UpdateCycle();
+        shown = ApplyBreathing(shown);
         UpdateFallAndLanding();
 
         // Layer 1: darken the cycle towards black while falling.
@@ -147,6 +162,36 @@ public class ColorChanger : MonoBehaviour
             timer = 0f;
         }
         return blended;
+
+        /// <summary>Scale rim and halo amounts with the breathing rate (0.25..1 from the PZT sensor).</summary>
+        
+    }
+
+    /// <summary>Scale rim and halo amounts with the breathing (0.25..1 from the PZT sensor).</summary>
+    ColorState ApplyBreathing(ColorState s)
+    {
+        var reader = PluxPztReader.Instance;
+
+        // The rate method needs a detected breathing rate; the level method works as soon as samples arrive.
+        bool active = useBreathing && reader != null && reader.IsReceiving
+                      && (breathingSource == BreathingSource.BreathLevel || reader.HasBreathRate);
+
+        float target = active ? 1f : 0f;
+        breathingBlend = breathingFade <= 0f
+            ? target
+            : Mathf.MoveTowards(breathingBlend, target, Time.deltaTime / breathingFade);
+
+        if (breathingBlend > 0f && reader != null)
+        {
+            float value = breathingSource == BreathingSource.BreathLevel
+                ? reader.BreathLevel
+                : reader.SmoothedRateValue;
+
+            float scale = Mathf.Lerp(1f, value, breathingBlend);
+            s.rimAmount *= scale;
+            s.haloAmount *= scale;
+        }
+        return s;
     }
 
     /// <summary>

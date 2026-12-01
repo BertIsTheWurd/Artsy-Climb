@@ -587,7 +587,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659275217}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67aeb96906f0d4500878b49e90bc44de, type: 3}
   m_Name: 
@@ -1265,6 +1265,9 @@ MonoBehaviour:
     haloAmount: 0.5
   landedFadeIn: 0.4
   landedFadeOut: 4
+  useBreathing: 1
+  breathingSource: 0
+  breathingFade: 3
 --- !u!1 &1347361444
 GameObject:
   m_ObjectHideFlags: 0
@@ -1491,6 +1494,70 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1766219079
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1766219081}
+  - component: {fileID: 1766219080}
+  m_Layer: 0
+  m_Name: pluxDataEmpty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1766219080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766219079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87327a7e89d51c4788d6fa15f665fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PluxPztReader
+  domain: BTH
+  deviceMacAddress: 
+  startAutomatically: 1
+  retryDelaySeconds: 5
+  channelPort: 1
+  samplingRate: 100
+  resolution: 16
+  outputMin: 0.5
+  outputMax: 1
+  invertSignal: 0
+  smoothingSeconds: 0.25
+  calibrationWindowSeconds: 15
+  minSignalRangeFraction: 0.005
+  rateAtMinOutputHz: 0.15
+  rateAtMaxOutputHz: 0.35
+  minBreathPeriodSeconds: 1
+  maxBreathPeriodSeconds: 15
+  rateTransitionSeconds: 2
+  printToConsole: 0
+  printIntervalSeconds: 0.5
+--- !u!4 &1766219081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766219079}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -17.25057, y: 6.55208, z: -7.69674}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2092952738
 GameObject:
   m_ObjectHideFlags: 0
@@ -1614,7 +1681,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 265233296909732836, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 920804674951457133, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
       propertyPath: m_Name
@@ -1626,7 +1693,7 @@ PrefabInstance:
       objectReference: {fileID: 823857989}
     - target: {fileID: 6390767116957031295, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6522588227184365372, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1680,7 +1747,24 @@ PrefabInstance:
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 823857989}
-    m_RemovedComponents: []
+    - target: {fileID: 7450893079819077162, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
+      propertyPath: outputMin
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7450893079819077162, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
+      propertyPath: invertSignal
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7450893079819077162, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
+      propertyPath: printToConsole
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7450893079819077162, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
+      propertyPath: rateAtMinOutputHz
+      value: 0.1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3216724915389315971, guid: d75f57632b1a7f6458c944cbcb7be817, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1765,3 +1849,4 @@ SceneRoots:
   - {fileID: 7045528538199769360}
   - {fileID: 1165932313}
   - {fileID: 932834069}
+  - {fileID: 1766219081}

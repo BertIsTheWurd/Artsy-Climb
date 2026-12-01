@@ -188,7 +188,6 @@ GameObject:
   - component: {fileID: 4577244749401320877}
   - component: {fileID: 6871815729163592070}
   - component: {fileID: 6356013265836273101}
-  - component: {fileID: 3216724915389315971}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -424,32 +423,6 @@ MonoBehaviour:
   m_OnGroundedChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3216724915389315971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920804674951457133}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abef68fd26411a647987552135324f4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PluxDataLogger
-  domain: BTH
-  deviceMacAddress: 
-  startAutomatically: 1
-  retryDelaySeconds: 5
-  samplingRate: 100
-  resolution: 16
-  redLedIntensityPercent: 50
-  infraredLedIntensityPercent: 50
-  logImu: 1
-  delimiter: ','
-  folderName: PluxLogs
-  fileName: PluxLog
-  flushIntervalSeconds: 1
-  logToConsole: 0
 --- !u!1 &1179464570326874427
 GameObject:
   m_ObjectHideFlags: 0

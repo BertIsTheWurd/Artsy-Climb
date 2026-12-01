@@ -90,10 +90,10 @@ MonoBehaviour:
   Path: ../../P5-Project/FMOD/Artsy Climb/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639316391219351292
+  lastModified: 639317428943114467
   FileSizes:
   - Name: Desktop
-    Value: 6515488
+    Value: 6824512
   Exists: 1
 --- !u!114 &-6169704203835592930
 MonoBehaviour:
@@ -110,10 +110,10 @@ MonoBehaviour:
   Path: ../../P5-Project/FMOD/Artsy Climb/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639316391219461115
+  lastModified: 639317428943160316
   FileSizes:
   - Name: Desktop
-    Value: 1028
+    Value: 1032
   Exists: 1
 --- !u!114 &-303609256582668252
 MonoBehaviour:
@@ -156,21 +156,21 @@ MonoBehaviour:
   - {fileID: -6815247309751376372}
   EditorEvents:
   - {fileID: 5199478387842898638}
-  - {fileID: 7523128364955554492}
   - {fileID: -7527438052811825514}
+  - {fileID: 2600451385548889757}
   EditorParameters: []
   MasterBanks:
   - {fileID: -6815247309751376372}
   StringsBanks:
   - {fileID: -6169704203835592930}
   cacheVersion: 131861
-  cacheTime: 639316391219461115
+  cacheTime: 639317428943160316
   SerializableEventsDict:
   - key: event:/Music
     index: 0
-  - key: event:/Fall
-    index: 1
   - key: event:/Landing
+    index: 1
+  - key: event:/FallStart
     index: 2
 --- !u!114 &1091656702435745339
 MonoBehaviour:
@@ -196,6 +196,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &2600451385548889757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FallStart
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/FallStart
+  Guid:
+    Data1: -2020767544
+    Data2: 1168874243
+    Data3: -331275871
+    Data4: -797998529
+  Banks:
+  - {fileID: -6815247309751376372}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &5199478387842898638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,30 +254,3 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 201613
---- !u!114 &7523128364955554492
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Fall
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Fall
-  Guid:
-    Data1: 2115857810
-    Data2: 1270990453
-    Data3: -1777824602
-    Data4: -1462429230
-  Banks:
-  - {fileID: -6815247309751376372}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0

@@ -30,6 +30,10 @@ public class ClimbMusicDebug : MonoBehaviour
         if (music == null) music = ClimbMusic.Instance;
         if (music == null) return;
 
+        // The rig doesn't actually move during keyboard testing, so the fall has to be
+        // faked over time (drives the music speed-up and the dome darkening).
+        music.SimulateFall = true;
+
         if (Down("c", "c")) { height = 0f; music.StartClimbing(); }
         if (Down("f", "f")) music.StartFalling();
         if (Down("l", "l")) music.Land(fakeImpactSpeed);
@@ -44,6 +48,11 @@ public class ClimbMusicDebug : MonoBehaviour
             height = Mathf.Clamp01(height);
             music.SetProgress(height);
         }
+    }
+
+    void OnDisable()
+    {
+        if (music != null) music.SimulateFall = false; // hand control back to the real rig height
     }
 
     void OnGUI()

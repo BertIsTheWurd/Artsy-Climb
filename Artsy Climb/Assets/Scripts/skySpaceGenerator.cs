@@ -51,6 +51,12 @@ public class SkyspaceGenerator : MonoBehaviour
     [Tooltip("Adds a MeshCollider to the dome, so the player can't leave when the wall height is 0.")]
     public bool domeCollider = true;
 
+    [Header("Sun shadows")]
+    [Tooltip("Adds invisible shadow-only copies of the dome and wall, so a directional light only gets in through the oculus. Costs a shadow pass.")]
+    public bool sunShadowProxy = false;
+    [Tooltip("Any Lit material with Render Face = Both (e.g. a copy of URP/Lit). Never visible; only its shadow pass is used.")]
+    public Material shadowProxyMaterial;
+
     [Header("Materials")]
     public Material domeMaterial;
     public Material wallMaterial;
@@ -100,6 +106,44 @@ public class SkyspaceGenerator : MonoBehaviour
         SetCollider(pool, floorCollider);
         SetCollider(wall, wallCollider);
         SetCollider(dome, domeCollider);
+
+        // The visible shell is unlit and can't cast shadows, so an invisible copy does it.
+        SetShadowProxy(dome, sunShadowProxy);
+        SetShadowProxy(wall, sunShadowProxy);
+    }
+
+    void SetShadowProxy(MeshFilter part, bool wanted)
+    {
+        if (part == null) return;
+        Transform t = part.transform.Find("ShadowProxy");
+        if (!wanted || shadowProxyMaterial == null)
+        {
+            if (t != null)
+            {
+                if (Application.isPlaying) Destroy(t.gameObject); else DestroyImmediate(t.gameObject);
+            }
+            return;
+        }
+
+        if (t == null)
+        {
+            var go = new GameObject("ShadowProxy");
+            go.transform.SetParent(part.transform, false);
+            t = go.transform;
+        }
+        var mf = t.GetComponent<MeshFilter>();
+        if (mf == null) mf = t.gameObject.AddComponent<MeshFilter>();
+        var mr = t.GetComponent<MeshRenderer>();
+        if (mr == null) mr = t.gameObject.AddComponent<MeshRenderer>();
+
+        mf.sharedMesh = part.sharedMesh;
+        mr.sharedMaterial = shadowProxyMaterial;
+        // ShadowsOnly: never drawn, only rendered into the shadow map. The material's
+        // Render Face = Both makes the inward-facing shell block light coming from outside.
+        mr.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+        mr.receiveShadows = false;
+        mr.lightProbeUsage = LightProbeUsage.Off;
+        mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
     }
 
     void SetCollider(MeshFilter part, bool wanted)

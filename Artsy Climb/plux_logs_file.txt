@@ -1,0 +1,50 @@
+New Event raised: 3
+Digital input event - Clock source: 2  Clock value: 0  New input state: 0
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: COMPLETE: elapsed_ms=1, friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: WaitForNotification canceled during shutdown
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: exiting
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: COMPLETE: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer), result=SUCCESS
+[RipcClientMgr [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer DONE: clientId: 6, Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: COMPLETE: elapsed_ms=0, friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer)
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: WaitForNotification canceled during shutdown
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: exiting
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: COMPLETE: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer), result=SUCCESS
+[RipcClientMgr [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer DONE: clientId: 4, Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HapticsServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: COMPLETE: elapsed_ms=0, friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer)
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: WaitForNotification canceled during shutdown
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: exiting
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: COMPLETE: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer), result=SUCCESS
+[RipcClientMgr [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer DONE: clientId: 5, Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (HandInputDataServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: COMPLETE: elapsed_ms=0, friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: WaitForNotification canceled during shutdown
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: exiting
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: BEGIN: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link)
+[RipcClient [RUNTIMEIPC]] [INFO] ShutdownLocked: COMPLETE: elapsed_ms=0, friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link)
+[IPCDataChannelWindowsOverlappedWrapper [RUNTIMEIPC]] [WARN] waitForOverlapped: I/O FAILED. GetLastError(): 109: The pipe has been ended.
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: WaitForNotification canceled during shutdown
+[RuntimeIPCNotificationThread [RUNTIMEIPC]] [INFO] RuntimeIPCNotificationThread MainLoop: exiting
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: COMPLETE: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link), result=SUCCESS
+[RipcClientMgr [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer DONE: clientId: 3, Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RipcRemoteTransportServer_link)
+[RipcClient [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] Shutdown: COMPLETE: friendlyName=Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer), result=SUCCESS
+[RipcClientMgr [RUNTIMEIPC]] [INFO] [RIPC_CONNECT_LOG] DisconnectFromServer DONE: clientId: 2, Client: WindowsPackage:WindowsProcess:29176, Server: WindowsPackage:WindowsProcess:0 (RuntimeServiceServer)
+[RuntimeIPCSystem [RUNTIMEIPC]] [INFO] Shutdown: WindowsProcess
+[RipcServerMgr [RUNTIMEIPC]] [INFO] RipcServerMgr::Shutdown: BEGIN
+[RipcServerMgr [RUNTIMEIPC]] [INFO] RipcServerMgr::Shutdown: completed
+[RipcClientMgr [RUNTIMEIPC]] [INFO] RipcClientMgr::Shutdown
+[IPCDataChannelWindowsOverlappedWrapper [RUNTIMEIPC]] [WARN] waitForOverlapped: I/O FAILED. GetLastError(): 233: No process is on the other end of the pipe.
+[RuntimeIPCSystem [RUNTIMEIPC]] [INFO] Shutdown: complete WindowsProcess
+onInterrupt

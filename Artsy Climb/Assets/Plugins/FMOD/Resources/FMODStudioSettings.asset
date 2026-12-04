@@ -609,8 +609,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: ../../P5-Project/FMOD/Artsy Climb/Artsy Climb.fspro
-  sourceBankPath: ../../P5-Project/FMOD/Artsy Climb/Build
+  sourceProjectPath: ../FMOD/Artsy Climb/Artsy Climb.fspro
+  sourceBankPath: ../FMOD/Artsy Climb/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1

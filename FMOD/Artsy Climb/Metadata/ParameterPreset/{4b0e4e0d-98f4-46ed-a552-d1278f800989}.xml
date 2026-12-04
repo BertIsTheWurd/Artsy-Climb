@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{4b0e4e0d-98f4-46ed-a552-d1278f800989}">
+		<property name="name">
+			<value>Climbing</value>
+		</property>
+		<relationship name="folder">
+			<destination>{fc3d36d8-2883-430b-8051-10528a79f498}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{de46db0b-f66c-4c55-bf90-2dc4e6fc5c79}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{de46db0b-f66c-4c55-bf90-2dc4e6fc5c79}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

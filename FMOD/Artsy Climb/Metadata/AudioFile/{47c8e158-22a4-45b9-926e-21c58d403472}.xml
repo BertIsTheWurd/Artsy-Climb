@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{47c8e158-22a4-45b9-926e-21c58d403472}">
+		<property name="assetPath">
+			<value>Ambient Loop.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>153.59999999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{11d8c54d-56d0-4622-9942-8f4cd6691b11}</destination>
+		</relationship>
+	</object>
+</objects>

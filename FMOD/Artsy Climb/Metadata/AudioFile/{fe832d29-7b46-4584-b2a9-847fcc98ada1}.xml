@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{fe832d29-7b46-4584-b2a9-847fcc98ada1}">
+		<property name="assetPath">
+			<value>Scream woman.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>13.139591836734693</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{11d8c54d-56d0-4622-9942-8f4cd6691b11}</destination>
+		</relationship>
+	</object>
+</objects>

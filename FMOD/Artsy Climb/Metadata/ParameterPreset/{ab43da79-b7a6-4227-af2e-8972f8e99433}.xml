@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{ab43da79-b7a6-4227-af2e-8972f8e99433}">
+		<property name="name">
+			<value>Falling</value>
+		</property>
+		<relationship name="folder">
+			<destination>{fc3d36d8-2883-430b-8051-10528a79f498}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{450403ab-26a8-45ad-9359-8e6728e6de15}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{450403ab-26a8-45ad-9359-8e6728e6de15}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

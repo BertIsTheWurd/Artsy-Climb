@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{44d64929-9bbc-4baf-a50f-27f2baf2ed1d}">
+		<property name="assetPath">
+			<value>Thud 2.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.52244897959183678</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{11d8c54d-56d0-4622-9942-8f4cd6691b11}</destination>
+		</relationship>
+	</object>
+</objects>

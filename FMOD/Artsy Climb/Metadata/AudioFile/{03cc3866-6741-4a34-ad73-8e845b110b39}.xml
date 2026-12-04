@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{03cc3866-6741-4a34-ad73-8e845b110b39}">
+		<property name="assetPath">
+			<value>Outro.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>48.013061224489796</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{11d8c54d-56d0-4622-9942-8f4cd6691b11}</destination>
+		</relationship>
+	</object>
+</objects>

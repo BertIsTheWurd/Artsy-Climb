@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2924600281077912071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4705573647664604370}
+  - component: {fileID: 4563195236913036323}
+  m_Layer: 0
+  m_Name: pluxDataEmpty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4705573647664604370
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2924600281077912071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -17.25057, y: 6.55208, z: -7.69674}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4563195236913036323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2924600281077912071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87327a7e89d51c4788d6fa15f665fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PluxPztReader
+  domain: BTH
+  deviceMacAddress: 
+  startAutomatically: 1
+  retryDelaySeconds: 5
+  channelPort: 1
+  samplingRate: 100
+  resolution: 16
+  outputMin: 0.5
+  outputMax: 1
+  invertSignal: 0
+  smoothingSeconds: 0.25
+  calibrationWindowSeconds: 15
+  minSignalRangeFraction: 0.005
+  rateAtMinOutputHz: 0.15
+  rateAtMaxOutputHz: 0.35
+  minBreathPeriodSeconds: 1
+  maxBreathPeriodSeconds: 15
+  rateTransitionSeconds: 2
+  printToConsole: 0
+  printIntervalSeconds: 0.5

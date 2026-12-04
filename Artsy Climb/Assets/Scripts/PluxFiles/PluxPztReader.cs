@@ -40,7 +40,7 @@ public class PluxPztReader : MonoBehaviour
     public int resolution = 16;
 
     [Header("Output range")]
-    public float outputMin = 0.30f;
+    public float outputMin = 0.5f;
     public float outputMax = 1f;
 
     [Header("Breath level (follows the chest in real time)")]

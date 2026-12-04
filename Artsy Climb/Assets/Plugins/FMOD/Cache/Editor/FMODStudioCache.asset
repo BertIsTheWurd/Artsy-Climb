@@ -154,7 +154,7 @@ MonoBehaviour:
   Path: ../FMOD/Artsy Climb/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639317428943160316
+  lastModified: 639319818568726651
   FileSizes:
   - Name: Desktop
     Value: 1032
@@ -259,7 +259,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -5045823730716713757}
   cacheVersion: 131861
-  cacheTime: 639317428943160316
+  cacheTime: 639319818568726651
   SerializableEventsDict:
   - key: event:/FallStart
     index: 0
@@ -384,7 +384,7 @@ MonoBehaviour:
   Path: ../FMOD/Artsy Climb/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639317428943114467
+  lastModified: 639319818568726651
   FileSizes:
   - Name: Desktop
     Value: 6824512
